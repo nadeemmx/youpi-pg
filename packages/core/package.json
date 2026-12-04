@@ -1,0 +1,13 @@
+{
+  "name": "@youpi/core",
+  "version": "1.0.0",
+  "description": "Public QR code and payment stand generation utilities for YOUPI PG (showcase edition)",
+  "type": "module",
+  "main": "./src/index.js",
+  "scripts": {
+    "test": "node --test src/__tests__/**/*.test.js"
+  },
+  "dependencies": {
+    "@youpi/common": "*"
+  }
+}

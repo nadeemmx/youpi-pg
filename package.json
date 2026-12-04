@@ -1,0 +1,32 @@
+{
+  "name": "youpi-pg",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "YOUPI PG V2 — Public Showcase Edition. Universal UPI payment gateway SDK, checkout portal, and demo storefront for merchant integration.",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node apps/checkout-portal/src/index.js",
+    "dev": "node apps/checkout-portal/src/index.js",
+    "test": "node --test packages/*/src/__tests__/**/*.test.js apps/*/src/__tests__/**/*.test.js",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "author": "Nadeem Qureshi",
+  "license": "Commercial",
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "protobufjs@8.8.1": true,
+    "protobufjs@7.6.6": true
+  }
+}
