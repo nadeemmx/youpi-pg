@@ -76,7 +76,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci
+        run: npm install
 
       - name: Security Audit (npm audit)
         run: npm audit --omit=dev --audit-level=high
@@ -101,7 +101,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci
+        run: npm install
 
       - name: Run TypeScript Typecheck
         run: npm run typecheck
@@ -130,7 +130,7 @@ jobs:
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci
+        run: npm install
 
       - name: Run Full Regression Test Suite
         run: npm test
@@ -141,32 +141,4 @@ jobs:
           SKIP_FLAKY_TEST_4_1: "true"
           YOUPI_ALLOW_PRIVATE_WEBHOOKS: "true"
 
-  # =============================================================
-  # Stage 5: Update ReviewGround Sticky Comment with CI Status
-  # Runs after all stages, finds the existing review comment and edits (PATCH) it
-  # =============================================================
-  ci-summary:
-    name: 📊 5. Update ReviewGround CI Summary
-    needs: [gitleaks, security-audit, build, test]
-    if: always() && github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
-    runs-on: ubuntu-latest
-    # Only this job posts the summary comment; the other jobs stay least-privilege.
-    permissions:
-      contents: read
-      pull-requests: write
-      issues: write
-      actions: read
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Update Sticky PR Comment with CI Results
-        uses: arungupta1526/reviewground@4840f45c6442ae5b7ff3af7a17cfa0b6812c66f0 # post-v1.5.0 (4840f45)
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          mode: 'summary'
-          gitleaks-result: ${{ needs.gitleaks.result }}
-          audit-result: ${{ needs.security-audit.result }}
-          build-result: ${{ needs.build.result }}
-          test-result: ${{ needs.test.result }}

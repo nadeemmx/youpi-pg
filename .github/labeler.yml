@@ -1,28 +1,6 @@
-'area: android':
-  - changed-files:
-      - any-glob-to-any-file: 'apps/android-observer-app/**'
-
-'area: payment-engine':
-  - changed-files:
-      - any-glob-to-any-file: 'apps/payment-api/**'
-
 'area: checkout':
   - changed-files:
       - any-glob-to-any-file: 'apps/checkout-portal/**'
-
-'area: merchant-admin':
-  - changed-files:
-      - any-glob-to-any-file: 'apps/merchant-admin/**'
-
-'area: control-center':
-  - changed-files:
-      - any-glob-to-any-file: 'apps/control-center/**'
-
-'area: observers':
-  - changed-files:
-      - any-glob-to-any-file:
-          - 'apps/sms-observer/**'
-          - 'apps/gmail-observer/**'
 
 'area: demo-store':
   - changed-files:
@@ -32,9 +10,9 @@
   - changed-files:
       - any-glob-to-any-file: 'packages/core/**'
 
-'area: database':
+'area: common':
   - changed-files:
-      - any-glob-to-any-file: 'packages/db/**'
+      - any-glob-to-any-file: 'packages/common/**'
 
 'area: sdk':
   - changed-files:
@@ -44,7 +22,6 @@
   - changed-files:
       - any-glob-to-any-file:
           - '.github/**'
-          - 'scripts/**'
 
 'area: documentation':
   - changed-files:
